@@ -31,13 +31,47 @@
       <h1>Halaman Pembayaran</h1>
 
       <div class="payment-info">
-        <p><strong>Jam:</strong> <span id="jam">10:00</span></p>
-        <p><strong>Kursi:</strong> <span id="kursi">D8</span></p>
-        <p class="payment-total"><strong>Total:</strong> <span id="total">Rp45.000</span></p>
+        <div id="detailPesanan"></div>
+
+        <!-- Form pemesan -->
+        <form id="pemesanForm" novalidate>
+          <h3>Data Pemesan</h3>
+          <label>Nama<br>
+            <input type="text" id="namaPemesan" name="nama" />
+            <div class="error" id="errNama"></div>
+          </label>
+
+          <label>Email<br>
+            <input type="email" id="emailPemesan" name="email" />
+            <div class="error" id="errEmail"></div>
+          </label>
+
+          <label>Pilih Film<br>
+            <select id="filmPemesan">
+              <option value="Film A">Film A</option>
+              <option value="Film B">Film B</option>
+              <option value="Film C">Film C</option>
+            </select>
+          </label>
+
+          <label>Jumlah tiket<br>
+            <input type="number" id="jumlahTiket" name="jumlah" min="1" max="10" value="1" />
+            <div class="error" id="errJumlah"></div>
+          </label>
+
+          <p>Preview total: <strong id="previewTotal">-</strong></p>
+        </form>
+      </div>
+
+      <div class="payment-methods">
+        <h3>Pilih Metode Pembayaran</h3>
+        <label><input type="radio" name="method" value="transfer"> Transfer Bank</label>
+        <label><input type="radio" name="method" value="kartu"> Kartu Kredit / Debit</label>
+        <label><input type="radio" name="method" value="ovo"> OVO / E-wallet</label>
       </div>
 
       <div class="payment-buttons">
-        <button class="btn-bayar" id="btnBayar">Bayar</button>
+        <button class="btn-bayar" id="btnBayar" disabled>Bayar</button>
         <button class="btn-selesai" id="btnSelesai">Selesai Bayar</button>
         <button class="btn-kembali" id="btnKembali">Kembali</button>
       </div>
@@ -48,19 +82,45 @@
     © 2025 CinemaBook
   </footer>
 
+  <!-- Load shared script (contains prosesPembayaran) -->
+  <script src="script.js"></script>
+
   <script>
-    // Ambil data kursi & jam dari localStorage (jika ada)
-    const kursi = localStorage.getItem('kursi') || 'D8';
-    const jam = localStorage.getItem('jam') || '10:00';
-    const total = localStorage.getItem('total') || 'Rp45.000';
+    // Ambil data pesanan dari localStorage (disimpan oleh kursi.js)
+    const pesanan = JSON.parse(localStorage.getItem('pesanan') || 'null');
+    const detailEl = document.getElementById('detailPesanan');
+    if (pesanan) {
+      detailEl.innerHTML = `
+        <p><strong>Jam:</strong> ${pesanan.jam}</p>
+        <p><strong>Kursi:</strong> ${pesanan.kursi.join(', ')}</p>
+        <p class="payment-total"><strong>Total:</strong> Rp${pesanan.total.toLocaleString('id-ID')}</p>
+      `;
+    } else {
+      detailEl.innerHTML = '<p>Tidak ada data pesanan. Kembali ke halaman pemilihan kursi.</p>';
+      // disable actions
+      document.getElementById('btnBayar').disabled = true;
+    }
 
-    document.getElementById('kursi').textContent = kursi;
-    document.getElementById('jam').textContent = jam;
-    document.getElementById('total').textContent = total;
+    // Aktivasi tombol Bayar saat user pilih metode
+    const methodRadios = Array.from(document.querySelectorAll('input[name="method"]'));
+    const btnBayar = document.getElementById('btnBayar');
+    methodRadios.forEach(r => r.addEventListener('change', () => {
+      btnBayar.disabled = false;
+      btnBayar.classList.add('btn-enabled');
+    }));
 
-    // Tombol bayar → simulasi proses pembayaran
-    document.getElementById('btnBayar').addEventListener('click', () => {
-      alert('Pembayaran sedang diproses...');
+    // Tombol bayar → panggil prosesPembayaran jika tersedia
+    btnBayar.addEventListener('click', () => {
+      const selected = document.querySelector('input[name="method"]:checked');
+      if (!selected) return alert('Pilih metode pembayaran terlebih dahulu.');
+      const method = selected.value;
+      if (typeof prosesPembayaran === 'function') {
+        prosesPembayaran(method);
+      } else {
+        alert('Pembayaran sedang diproses... (simulasi)');
+        // fallback: simulasikan lalu arahkan ke selesai
+        setTimeout(() => window.location.href = 'selesai.html', 800);
+      }
     });
 
     // Tombol selesai bayar → pesan sukses
