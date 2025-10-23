@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pembayaran Berhasil — CinemaBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">CB</div>
+      <div>
+        <div class="brand-name">CinemaBook</div>
+        <div class="tagline">Konfirmasi Pembayaran</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container center-box">
+    <h1 class="page-title">Pembayaran Berhasil 🎉</h1>
+
+    <section class="summary-box">
+      <h2>Detail Tiketmu</h2>
+      <p id="sFilm">Film: -</p>
+      <p id="sJam">Jam: -</p>
+      <p id="sKursi">Kursi: -</p>
+      <p id="sTotal">Total: -</p>
+      <p id="sMetode">Metode: -</p>
+      <p id="sWaktu">Waktu Bayar: -</p>
+    </section>
+
+    <div class="button-group">
+      <button class="btn-primary" onclick="kembaliBeranda()">Kembali ke Beranda</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 CinemaBook</p>
+  </footer>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("pembayaranSelesai"));
+    if (data) {
+      document.getElementById("sFilm").textContent = "Film: (Contoh Film)";
+      document.getElementById("sJam").textContent = "Jam: " + data.jam;
+      document.getElementById("sKursi").textContent = "Kursi: " + data.kursi.join(", ");
+      document.getElementById("sTotal").textContent = "Total: Rp" + data.total.toLocaleString("id-ID");
+      document.getElementById("sMetode").textContent = "Metode: " + data.metode;
+      document.getElementById("sWaktu").textContent = "Waktu Bayar: " + data.waktuBayar;
+    }
+
+    function kembaliBeranda() {
+      localStorage.removeItem("pembayaranSelesai");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

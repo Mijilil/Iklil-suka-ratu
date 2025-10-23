@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilih Kursi — CinemaBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">CB</div>
+      <div>
+        <div class="brand-name">CinemaBook</div>
+        <div class="tagline">Pesan Tiket Bioskop Online</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Pilih Jam & Kursi</h1>
+
+    <section class="showtime-section">
+      <h2>Jam Tayang</h2>
+      <div class="showtime-buttons">
+        <button class="jam" onclick="pilihJam('10:00')">10:00</button>
+        <button class="jam" onclick="pilihJam('13:00')">13:00</button>
+        <button class="jam" onclick="pilihJam('16:00')">16:00</button>
+        <button class="jam" onclick="pilihJam('19:00')">19:00</button>
+      </div>
+    </section>
+
+    <section class="seat-section">
+      <h2>Pilih Kursi</h2>
+      <div id="seatContainer" class="seat-container"></div>
+
+      <div class="seat-legend">
+        <span class="seat available"></span> Tersedia
+        <span class="seat selected"></span> Dipilih
+        <span class="seat occupied"></span> Terisi
+      </div>
+
+      <div class="order-summary">
+        <p id="infoJam">Jam: -</p>
+        <p id="infoKursi">Kursi: -</p>
+        <p id="totalHarga">Total: Rp0</p>
+        <button id="btnBayar" onclick="lanjutPembayaran()" disabled>Lanjut Pembayaran</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 CinemaBook</p>
+  </footer>
+
+  <script src="kursi.js"></script>
+</body>
+</html>

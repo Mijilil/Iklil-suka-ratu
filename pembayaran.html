@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembayaran | CinemaBook</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">CB</div>
+      <div>
+        <div class="brand-name">CinemaBook</div>
+        <div class="tagline">Pesan Tiket Bioskop Online</div>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="#" class="active">Pembayaran</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Halaman Pembayaran -->
+  <main class="container">
+    <div class="payment-page">
+      <h1>Halaman Pembayaran</h1>
+
+      <div class="payment-info">
+        <p><strong>Jam:</strong> <span id="jam">10:00</span></p>
+        <p><strong>Kursi:</strong> <span id="kursi">D8</span></p>
+        <p class="payment-total"><strong>Total:</strong> <span id="total">Rp45.000</span></p>
+      </div>
+
+      <div class="payment-buttons">
+        <button class="btn-bayar" id="btnBayar">Bayar</button>
+        <button class="btn-selesai" id="btnSelesai">Selesai Bayar</button>
+        <button class="btn-kembali" id="btnKembali">Kembali</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 CinemaBook
+  </footer>
+
+  <script>
+    // Ambil data kursi & jam dari localStorage (jika ada)
+    const kursi = localStorage.getItem('kursi') || 'D8';
+    const jam = localStorage.getItem('jam') || '10:00';
+    const total = localStorage.getItem('total') || 'Rp45.000';
+
+    document.getElementById('kursi').textContent = kursi;
+    document.getElementById('jam').textContent = jam;
+    document.getElementById('total').textContent = total;
+
+    // Tombol bayar → simulasi proses pembayaran
+    document.getElementById('btnBayar').addEventListener('click', () => {
+      alert('Pembayaran sedang diproses...');
+    });
+
+    // Tombol selesai bayar → pesan sukses
+    document.getElementById('btnSelesai').addEventListener('click', () => {
+      alert('Pembayaran berhasil! Tiket kamu sudah dipesan.');
+      window.location.href = 'index.html'; // kembali ke halaman utama
+    });
+
+    // Tombol kembali → kembali ke halaman kursi
+    document.getElementById('btnKembali').addEventListener('click', () => {
+      window.location.href = 'kursi.html';
+    });
+  </script>
+</body>
+</html>

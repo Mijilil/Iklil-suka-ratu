@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CinemaBook — Pilih Film</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">CB</div>
+      <div>
+        <div class="brand-name">CinemaBook</div>
+        <div class="tagline">Pesan Tiket Bioskop Online</div>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Beranda</a></li>
+        <li><a href="#">Promo</a></li>
+        <li><a href="#">Bantuan</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Film Sedang Tayang</h1>
+      <p>Pilih film favoritmu dan pesan tiket sekarang!</p>
+    </section>
+
+    <section class="movie-grid">
+      <article class="movie-card">
+        <img src="Finding Nemo (2003).jpeg" alt="Poster Film 1">
+        <h3>Temukan nemo</h3>
+        <p>Durasi: 2 jam • Harga mulai Rp45.000</p>
+        <button onclick="pesanTiket('Film A')">Pesan Tiket</button>
+      </article>
+
+      <article class="movie-card">
+        <img src="962308bf-e24e-4ab5-ad14-9fe82ab525e6.jpeg" alt="Poster Film 2">
+        <h3>Rio hero 6</h3>
+        <p>Durasi: 1 jam 45 menit • Harga mulai Rp40.000</p>
+        <button onclick="pesanTiket('Film B')">Pesan Tiket</button>
+      </article>
+
+      <article class="movie-card">
+        <img src="8086d511-335b-4988-a983-7208dbb5ec69.jpeg" alt="Poster Film 3">
+        <h3>Adney ke atas</h3>
+        <p>Durasi: 1 jam 30 menit • Harga mulai Rp35.000</p>
+        <button onclick="pesanTiket('Film C')">Pesan Tiket</button>
+      </article>
+
+      <article class="movie-card">
+        <img src="https://picsum.photos/seed/film4/400/600" alt="Poster Film 4">
+        <h3>Film D: Thriller Malam</h3>
+        <p>Durasi: 2 jam 10 menit • Harga mulai Rp50.000</p>
+        <button onclick="pesanTiket('Film D')">Pesan Tiket</button>
+      </article>
+
+      <article class="movie-card">
+        <img src="https://picsum.photos/seed/film5/400/600" alt="Poster Film 5">
+        <h3>Film E: Animasi Keluarga</h3>
+        <p>Durasi: 1 jam 20 menit • Harga mulai Rp30.000</p>
+        <button onclick="pesanTiket('Film E')">Pesan Tiket</button>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 CinemaBook — Semua Hak Dilindungi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

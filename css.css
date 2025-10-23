@@ -1,0 +1,87 @@
+.page-title {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.showtime-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.jam {
+  padding: 8px 14px;
+  border: 1px solid #0b1220;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.jam:hover {
+  background: #0b1220;
+  color: #fff;
+}
+
+.seat-container {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.seat-row {
+  display: flex;
+  gap: 8px;
+}
+
+.seat {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.seat.available { background: #e2e8f0; }
+.seat.selected { background: #0b1220; }
+.seat.occupied { background: #64748b; cursor: not-allowed; }
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.order-summary {
+  text-align: center;
+}
+
+.summary-box {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.payment-options label {
+  display: block;
+  margin: 10px 0;
+}
+
+.payment-section button,
+.order-summary button {
+  background: #0b1220;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.payment-section button:hover {
+  background: #1e293b;
+}

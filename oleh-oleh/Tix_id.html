@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sistem Pemesanan Tiket Bioskop — Beranda</title>
+<style>
+/* Reset sederhana */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter, Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial;line-height:1.4;color:#0f172a;background:linear-gradient(180deg,#f8fafc,#ffffff)}
+
+
+/* Header */
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:#0b1220;color:#fff}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#ff7a59,#ffb86b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+nav ul{display:flex;gap:14px;list-style:none}
+nav a{color:rgba(255,255,255,0.95);text-decoration:none;padding:8px 12px;border-radius:8px}
+nav a:hover{background:rgba(255,255,255,0.06)}
+
+
+/* Konten utama */
+.container{max-width:1200px;margin:28px auto;padding:0 20px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:18px}
+.hero h1{font-size:20px;color:#071233}
+.filters{display:flex;gap:8px}
+.btn{background:#0b1220;color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+
+
+/* Grid film */
+.movies-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(12,20,40,0.06);overflow:hidden;display:flex;flex-direction:column}
+.poster{aspect-ratio:3/4;object-fit:cover;width:100%;display:block}
+.card-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.title{font-weight:700;color:#071233}
+.meta{font-size:13px;color:#566170}
+.actions{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn-outline{border:1px solid #0b1220;background:transparent;color:#0b1220;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+
+/* Responsive */
+@media (max-width: 900px){
+.movies-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: 600px){
+.site-header{padding:12px}
+.hero{flex-direction:column;align-items:flex-start}
+.movies-grid{grid-template-columns:1fr}
+.logo{width:40px;height:40px}
+.hero h1{font-size:18px}
+}
+
+
+/* Small helper for accessibility focus */
+a:focus, button:focus{outline:3px solid rgba(11,18,32,0.12);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="brand">
+<div class="logo" aria-hidden="true">CB</div>
+<div>
+<div style="font-weight:700">CinemaBook</div>
+<div style="font-size:12px;color:rgba(255,255,255,0.85)">Pemesanan tiket online</div>
+</div>
+</div>
+<nav aria-label="Navigasi utama">
+<ul>
+<li><a href="#" aria-current="page">Beranda</a></li>
+<li><a href="#">Jadwal</a></li>
+<li><a href="#">Promo</a></li>
+<li><a href="#">Bantuan</a></li>
+</ul>
+</nav>
+</header>
+
+
+<main class="container">
+<section class="hero" aria-labelledby="heading-hero">
+<h1 id="heading-hero">Film Sedang Tayang</h1>
+<div class="filters">
+<button class="btn">Semua</button>
+<button class="btn btn-outline">Hari Ini</button>
+</div>
+</section>
+
+
+<section aria-label="Daftar film" class="movies-grid">
+<!-- Movie card - bisa digenerate dari backend -->
+<article class="card">
+<img class="poster" src="https://picsum.photos/seed/movie1/400/600" alt="Poster film A">
+<div class="card-body">
+<div>
+<div class="title">Film A: Petualangan Malam</div>
+<div class="meta">Durasi: 2 jam • Harga mulai Rp45.000</div>
+</div>
+<div class="actions">
+<button class="btn" onclick="handlePesan('Film A: Petualangan Malam')">Pesan Tiket</button>
+<button class="btn-outline" aria-label="Lihat detail Film A">Detail</button>
+</div>
+</div>
+</html>
